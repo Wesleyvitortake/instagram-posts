@@ -44,6 +44,7 @@ Formato que viralizou: carrossel estilo tweet do @gut1n (Pedro Augusto, 7 slides
 - A CAPA nunca repete a montagem das 2 últimas capas em tweet; anotar a montagem na linha do historico.md. Variar a montagem também entre os slides do mesmo carrossel.
 - Variar também as imagens: ora um objeto grande, ora vários em fileira, ora empilhados ou em tamanhos diferentes, ora gráfico/cards. Não usar sempre objetos enfileirados.
 - NUNCA colocar imagem acima do nome/@ (o Wesley reprovou): a imagem vem sempre abaixo do texto.
+- Alternar também o TAMANHO: ora UMA imagem grande, ora várias pequenas (ex.: grade 2x2 com um <img> por objeto dentro do "visual").
 - Imagem de produto NUNCA com caixa ou borda branca: o script recorta o fundo sozinho (pip install --break-system-packages "rembg[cpu]" opencv-python-headless). Continuar gerando no Canva com fundo branco puro.
 - Gráficos e cards no campo "visual" usam cores para fundo escuro: texto #f2f4f5 ou #8b98a5, cards #161d26. Nada de card branco.
 - Conferir os PNGs: recorte limpo, nada cortado nas bordas. Se o recorte ficar ruim, gerar outra imagem.

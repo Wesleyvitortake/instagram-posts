@@ -40,7 +40,7 @@ body,.s{background:#0b0f14;color:#f2f4f5}
 .hn{color:#8b98a5}
 .t b{color:#4da3ff}
 .destaque .vis{margin-top:36px}
-.destaque .vis img{width:100%;height:600px;object-fit:contain}
+.destaque .vis img{width:100%;height:500px;object-fit:contain}
 .destaque .t p{font-size:48px}
 .destaque .hd{margin-bottom:36px}
 .numero .t p{font-size:50px;margin-bottom:28px}
@@ -59,7 +59,10 @@ def recortar(html):
     Precisa de: pip install "rembg[cpu]" opencv-python-headless (baixa o modelo na 1ª vez)."""
     def troca(m):
         from rembg import new_session, remove
-        im = Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert("RGB")
+        orig = Image.open(io.BytesIO(base64.b64decode(m.group(1))))
+        if "A" in orig.getbands() and orig.getchannel("A").getextrema()[0] < 255:
+            return m.group(0)  # já vem sem fundo: recortar de novo estraga
+        im = orig.convert("RGB")
         out = remove(im, session=new_session("isnet-general-use"))
         # produto branco sai meio transparente: firma o miolo e mantém a borda suave
         out.putalpha(out.getchannel("A").point(lambda a: max(0, min(255, (a - 64) * 4))))
