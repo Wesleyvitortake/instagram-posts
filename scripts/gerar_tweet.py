@@ -18,7 +18,7 @@ NOME, HANDLE = "Wesley Vitor", "@wesleyvitor.ecom"
 FOTO = base64.b64encode((RAIZ / "assets" / "foto.png").read_bytes()).decode()
 
 # tema sempre escuro; o que varia é a montagem
-ESTILOS = ("base", "topo", "destaque", "numero", "foto")
+ESTILOS = ("base", "destaque", "numero", "foto")
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
@@ -39,7 +39,6 @@ body{width:1080px;height:1350px;background:#fff;font-family:'Inter',sans-serif;c
 body,.s{background:#0b0f14;color:#f2f4f5}
 .hn{color:#8b98a5}
 .t b{color:#4da3ff}
-.topo .vis{order:-1;margin:0 0 64px}
 .destaque .vis{margin-top:36px}
 .destaque .vis img{width:100%;height:600px;object-fit:contain}
 .destaque .t p{font-size:48px}
@@ -77,7 +76,7 @@ def recortar(html):
     return re.sub(r"data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)", troca, html)
 
 def slide(s, estilo="base"):
-    """estilo (montagem): base (imagem embaixo do texto) | topo (imagem em cima)
+    """estilo (montagem): base (imagem embaixo do texto)
     | destaque (um objeto grande) | numero (s["numero"], s["legenda_numero"])
     | foto (s["fundo"], caminho relativo à raiz do repo)."""
     if estilo not in ESTILOS:

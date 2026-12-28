@@ -40,9 +40,10 @@ Formato que viralizou: carrossel estilo tweet do @gut1n (Pedro Augusto, 7 slides
 
 ## Padrão do tweet e variações (definido pelo Wesley em 28/12; vale sobre as regras antigas de fundo branco)
 - TEMA SEMPRE ESCURO (modo noturno), em todos os slides e todos os dias. Nunca alternar claro e escuro.
-- O que varia é a montagem, no campo "estilo" do post.json (topo ou por slide): "base" (imagem embaixo do texto), "topo" (imagem em cima do tweet), "destaque" (UM objeto grande; usar imagem de um objeto só), "numero" (número gigante; campos "numero" e "legenda_numero", até 7 caracteres) e "foto" (cartão escuro sobre foto de fundo; campo "fundo" em assets/fundos; marcar isAiGenerated).
+- O que varia é a montagem, no campo "estilo" do post.json (topo ou por slide): "base" (imagem embaixo do texto), "destaque" (UM objeto grande; usar imagem de um objeto só), "numero" (número gigante; campos "numero" e "legenda_numero", até 7 caracteres) e "foto" (cartão escuro sobre foto de fundo; campo "fundo" em assets/fundos; marcar isAiGenerated).
 - A CAPA nunca repete a montagem das 2 últimas capas em tweet; anotar a montagem na linha do historico.md. Variar a montagem também entre os slides do mesmo carrossel.
 - Variar também as imagens: ora um objeto grande, ora vários em fileira, ora empilhados ou em tamanhos diferentes, ora gráfico/cards. Não usar sempre objetos enfileirados.
+- NUNCA colocar imagem acima do nome/@ (o Wesley reprovou): a imagem vem sempre abaixo do texto.
 - Imagem de produto NUNCA com caixa ou borda branca: o script recorta o fundo sozinho (pip install --break-system-packages "rembg[cpu]" opencv-python-headless). Continuar gerando no Canva com fundo branco puro.
 - Gráficos e cards no campo "visual" usam cores para fundo escuro: texto #f2f4f5 ou #8b98a5, cards #161d26. Nada de card branco.
 - Conferir os PNGs: recorte limpo, nada cortado nas bordas. Se o recorte ficar ruim, gerar outra imagem.
