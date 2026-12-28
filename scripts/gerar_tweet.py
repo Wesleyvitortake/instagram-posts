@@ -6,8 +6,11 @@ post.json = {"slides": [{"paras": ["texto com <b>negrito</b>", ...],
                          "visual": "<html opcional: gráfico, ilustração, <img src='data:...'>>",
                          "fonte": "texto opcional de fonte, rodapé"}]}
 """
-import asyncio, base64, json, sys
+import asyncio, base64, io, json, re, sys
 from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image
 from playwright.async_api import async_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -48,13 +51,37 @@ body{width:1080px;height:1350px;background:#fff;font-family:'Inter',sans-serif;c
 .foto .hd{margin-bottom:36px}
 """
 
+def recortar(html):
+    """Tira o fundo branco das ilustrações <img data:...> (usado no estilo escuro).
+    Precisa de: pip install "rembg[cpu]" opencv-python-headless (baixa o modelo na 1ª vez)."""
+    def troca(m):
+        from rembg import new_session, remove
+        im = Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert("RGB")
+        out = remove(im, session=new_session("isnet-general-use"))
+        # produto branco sai meio transparente: firma o miolo e mantém a borda suave
+        out.putalpha(out.getchannel("A").point(lambda a: max(0, min(255, (a - 64) * 4))))
+        # fundo branco puro ligado à borda é sempre fundo (tira "fumaça" que sobra no recorte)
+        claro = (np.array(im).min(axis=2) >= 252).astype(np.uint8)
+        _, rot = cv2.connectedComponents(claro, connectivity=4)
+        borda = np.unique(np.concatenate([rot[0], rot[-1], rot[:, 0], rot[:, -1]]))
+        alfa = np.array(out.getchannel("A"))
+        alfa[np.isin(rot, borda[borda != 0])] = 0
+        out.putalpha(Image.fromarray(alfa))
+        buf = io.BytesIO()
+        out.save(buf, "PNG")
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    return re.sub(r"data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)", troca, html)
+
 def slide(s, estilo="classico"):
     """estilo: classico | escuro | azul | numero (usa s["numero"], s["legenda_numero"])
     | foto (usa s["fundo"], caminho relativo à raiz do repo)."""
     if estilo not in ESTILOS:
         raise ValueError(f"estilo desconhecido: {estilo}")
     ps = "".join(f"<p>{p}</p>" for p in s["paras"])
-    vis = f'<div class="vis">{s["visual"]}</div>' if s.get("visual") else ""
+    visual = s.get("visual", "")
+    if estilo == "escuro":
+        visual = recortar(visual)
+    vis = f'<div class="vis">{visual}</div>' if s.get("visual") else ""
     fonte = f'<div class="fonte">Fonte: {s["fonte"]}</div>' if s.get("fonte") else ""
     cls = "s v" if s.get("visual") else "s"
     corpo = f"""<div class="hd"><div class="av"><img src="data:image/png;base64,{FOTO}"></div>

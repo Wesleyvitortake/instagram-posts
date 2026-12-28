@@ -43,6 +43,7 @@ Segunda e quinta continuam em tweet, mas o visual NÃO pode repetir. Vale para t
 - Estilo vai em "estilo" no post.json (no topo = todos os slides; dentro do slide = só aquele): "classico" (branco), "escuro" (modo noturno), "azul" (cartão sobre azul), "numero" (número gigante; campos "numero" e "legenda_numero"; bom para a capa) e "foto" (cartão sobre foto de fundo; campo "fundo" = imagem em assets/fundos, gerada no Canva como na manchete; bom para a capa; marcar isAiGenerated).
 - A CAPA nunca usa o mesmo estilo das 2 últimas capas em tweet (ver historico.md) e anote o estilo usado na linha do post. Alterne também a composição: nem sempre objetos enfileirados embaixo do texto.
 - Dentro do carrossel, pode misturar a capa em um estilo com o miolo em "classico" ou "escuro". Em "escuro" e "azul", conferir se gráficos e imagens do campo "visual" continuam legíveis.
+- No "escuro", produto NUNCA aparece com caixa/borda branca em volta: o script recorta o fundo das imagens sozinho (precisa de pip install --break-system-packages "rembg[cpu]" opencv-python-headless). Não usar border-radius nem fundo branco na imagem. Conferir o recorte no PNG; se ficar ruim, usar outro estilo.
 - Conferir os PNGs: nada cortado nas bordas (número gigante com mais de 7 caracteres precisa ser encurtado).
 
 ## Imagens nos posts
