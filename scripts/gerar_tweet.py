@@ -17,7 +17,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 NOME, HANDLE = "Wesley Vitor", "@wesleyvitor.ecom"
 FOTO = base64.b64encode((RAIZ / "assets" / "foto.png").read_bytes()).decode()
 
-ESTILOS = ("classico", "escuro", "azul", "numero", "foto")
+# tema sempre escuro; o que varia é a montagem
+ESTILOS = ("base", "topo", "destaque", "numero", "foto")
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
@@ -34,25 +35,28 @@ body{width:1080px;height:1350px;background:#fff;font-family:'Inter',sans-serif;c
 .v .t p{font-size:52px;margin-bottom:34px}
 .vis{margin-top:48px}
 .fonte{position:absolute;left:110px;right:110px;bottom:60px;font-size:24px;color:#8b98a5}
-/* estilos: o tweet continua, muda o cenário */
-.escuro{background:#0b0f14;color:#f2f4f5}
-.escuro .hn{color:#8b98a5}
-.escuro .t b{color:#4da3ff}
-.azul{background:#1554d1;padding:0 70px}
-.card{background:#fff;color:#0f1419;border-radius:44px;padding:70px 64px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
-.azul .fonte,.foto .fonte{color:#fff;left:70px;right:70px}
+/* tema escuro fixo */
+body,.s{background:#0b0f14;color:#f2f4f5}
+.hn{color:#8b98a5}
+.t b{color:#4da3ff}
+.topo .vis{order:-1;margin:0 0 64px}
+.destaque .vis{margin-top:36px}
+.destaque .vis img{width:100%;height:600px;object-fit:contain}
+.destaque .t p{font-size:48px}
+.destaque .hd{margin-bottom:36px}
 .numero .t p{font-size:50px;margin-bottom:28px}
 .numero .hd{margin-bottom:40px}
-.big{font-size:200px;font-weight:900;letter-spacing:-10px;color:#1554d1;line-height:1;margin-top:60px;white-space:nowrap}
-.leg{font-size:44px;color:#536471;margin-top:12px}
+.big{font-size:200px;font-weight:900;letter-spacing:-8px;color:#4da3ff;line-height:1;margin-top:60px;white-space:nowrap}
+.leg{font-size:44px;color:#8b98a5;margin-top:12px}
 .foto{padding:0 70px;justify-content:flex-end;padding-bottom:130px;background-size:cover;background-position:center}
-.foto .card{padding:56px}
+.foto .card{background:#0b0f14;border-radius:44px;padding:56px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .foto .t p{font-size:52px}
 .foto .hd{margin-bottom:36px}
+.foto .fonte{left:70px;right:70px;color:#fff}
 """
 
 def recortar(html):
-    """Tira o fundo branco das ilustrações <img data:...> (usado no estilo escuro).
+    """Tira o fundo branco das ilustrações <img data:...> (o tema é escuro).
     Precisa de: pip install "rembg[cpu]" opencv-python-headless (baixa o modelo na 1ª vez)."""
     def troca(m):
         from rembg import new_session, remove
@@ -72,15 +76,15 @@ def recortar(html):
         return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
     return re.sub(r"data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)", troca, html)
 
-def slide(s, estilo="classico"):
-    """estilo: classico | escuro | azul | numero (usa s["numero"], s["legenda_numero"])
-    | foto (usa s["fundo"], caminho relativo à raiz do repo)."""
+def slide(s, estilo="base"):
+    """estilo (montagem): base (imagem embaixo do texto) | topo (imagem em cima)
+    | destaque (um objeto grande) | numero (s["numero"], s["legenda_numero"])
+    | foto (s["fundo"], caminho relativo à raiz do repo)."""
     if estilo not in ESTILOS:
         raise ValueError(f"estilo desconhecido: {estilo}")
     ps = "".join(f"<p>{p}</p>" for p in s["paras"])
     visual = s.get("visual", "")
-    if estilo == "escuro":
-        visual = recortar(visual)
+    visual = recortar(visual)
     vis = f'<div class="vis">{visual}</div>' if s.get("visual") else ""
     fonte = f'<div class="fonte">Fonte: {s["fonte"]}</div>' if s.get("fonte") else ""
     cls = "s v" if s.get("visual") else "s"
@@ -89,7 +93,7 @@ def slide(s, estilo="classico"):
     fundo = ""
     if estilo == "numero":
         corpo += f'<div class="big">{s["numero"]}</div><div class="leg">{s.get("legenda_numero", "")}</div>'
-    if estilo in ("azul", "foto"):
+    if estilo == "foto":
         corpo = f'<div class="card">{corpo}</div>'
     if estilo == "foto":
         img = base64.b64encode((RAIZ / s["fundo"]).read_bytes()).decode()
@@ -103,7 +107,7 @@ async def main(post, out):
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": 1080, "height": 1350})
         for k, s in enumerate(post["slides"], 1):
-            await pg.set_content(f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{slide(s, s.get("estilo", post.get("estilo", "classico")))}</body></html>")
+            await pg.set_content(f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{slide(s, s.get("estilo", post.get("estilo", "base")))}</body></html>")
             await pg.wait_for_timeout(150)
             await pg.screenshot(path=str(out / f"slide_{k:02d}.png"))
         await b.close()

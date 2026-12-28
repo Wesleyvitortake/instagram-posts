@@ -38,13 +38,14 @@ Formato que viralizou: carrossel estilo tweet do @gut1n (Pedro Augusto, 7 slides
 - Gerar: python3 scripts/gerar_manchete.py posts/<pasta>/manchete.json posts/<pasta>/slide_01.png, com manchete.json = {"fundo":"assets/fundos/AAAA-MM-DD-slug.jpg","tag":"E-COMMERCE","manchete":"texto com <b>destaque</b>","fonte":"..."}. Confira o PNG (Read): manchete legível, sem palavra órfã sozinha na última linha se der pra encurtar, sem texto cortado. Agendar com 1 mídia (slide_01.png), instagramData type POST e isAiGenerated true. Exemplos prontos em exemplos/.
 - Plano Free do Metricool: até 20 publicações/mês
 
-## Variar o visual do tweet (pedido do Wesley, 28/12)
-Segunda e quinta continuam em tweet, mas o visual NÃO pode repetir. Vale para todo carrossel em tweet (inclusive sexta, enquanto for tweet).
-- Estilo vai em "estilo" no post.json (no topo = todos os slides; dentro do slide = só aquele): "classico" (branco), "escuro" (modo noturno), "azul" (cartão sobre azul), "numero" (número gigante; campos "numero" e "legenda_numero"; bom para a capa) e "foto" (cartão sobre foto de fundo; campo "fundo" = imagem em assets/fundos, gerada no Canva como na manchete; bom para a capa; marcar isAiGenerated).
-- A CAPA nunca usa o mesmo estilo das 2 últimas capas em tweet (ver historico.md) e anote o estilo usado na linha do post. Alterne também a composição: nem sempre objetos enfileirados embaixo do texto.
-- Dentro do carrossel, pode misturar a capa em um estilo com o miolo em "classico" ou "escuro". Em "escuro" e "azul", conferir se gráficos e imagens do campo "visual" continuam legíveis.
-- No "escuro", produto NUNCA aparece com caixa/borda branca em volta: o script recorta o fundo das imagens sozinho (precisa de pip install --break-system-packages "rembg[cpu]" opencv-python-headless). Não usar border-radius nem fundo branco na imagem. Conferir o recorte no PNG; se ficar ruim, usar outro estilo.
-- Conferir os PNGs: nada cortado nas bordas (número gigante com mais de 7 caracteres precisa ser encurtado).
+## Padrão do tweet e variações (definido pelo Wesley em 28/12; vale sobre as regras antigas de fundo branco)
+- TEMA SEMPRE ESCURO (modo noturno), em todos os slides e todos os dias. Nunca alternar claro e escuro.
+- O que varia é a montagem, no campo "estilo" do post.json (topo ou por slide): "base" (imagem embaixo do texto), "topo" (imagem em cima do tweet), "destaque" (UM objeto grande; usar imagem de um objeto só), "numero" (número gigante; campos "numero" e "legenda_numero", até 7 caracteres) e "foto" (cartão escuro sobre foto de fundo; campo "fundo" em assets/fundos; marcar isAiGenerated).
+- A CAPA nunca repete a montagem das 2 últimas capas em tweet; anotar a montagem na linha do historico.md. Variar a montagem também entre os slides do mesmo carrossel.
+- Variar também as imagens: ora um objeto grande, ora vários em fileira, ora empilhados ou em tamanhos diferentes, ora gráfico/cards. Não usar sempre objetos enfileirados.
+- Imagem de produto NUNCA com caixa ou borda branca: o script recorta o fundo sozinho (pip install --break-system-packages "rembg[cpu]" opencv-python-headless). Continuar gerando no Canva com fundo branco puro.
+- Gráficos e cards no campo "visual" usam cores para fundo escuro: texto #f2f4f5 ou #8b98a5, cards #161d26. Nada de card branco.
+- Conferir os PNGs: recorte limpo, nada cortado nas bordas. Se o recorte ficar ruim, gerar outra imagem.
 
 ## Imagens nos posts
 - Padrão definido pelo Wesley (18/11): usar visual SEMPRE que possível, dosando (sem exagero): em cada carrossel, ~2 a 4 slides com visual e o resto só texto, evitando visuais em slides seguidos demais.
@@ -63,7 +64,7 @@ Segunda e quinta continuam em tweet, mas o visual NÃO pode repetir. Vale para t
 
 ## Estilo dos posts ilustrados (exemplos enviados pelo Wesley, posts do @thiago.nigro)
 - Mesmo layout tweet: foto + nome + @ no topo, texto curto (1 a 3 frases) com 1 ou 2 palavras em negrito.
-- Abaixo do texto, UM objeto/ilustração grande, centralizado, isolado em fundo branco puro (sem cenário, sem moldura).
+- Abaixo do texto, UM objeto/ilustração grande, centralizado, gerado em fundo branco puro (o script recorta), sem cenário, sem moldura.
 - Estilo foto realista de produto (ex.: cofrinho quebrado com moedas, celular, cesta de pão francês, nota de dinheiro).
 - O objeto ilustra literalmente a frase do slide (frase sobre pão -> pão; sobre dólar -> dinheiro).
 - Imagem em vários slides do mesmo carrossel quando cada slide fala de um objeto diferente.
